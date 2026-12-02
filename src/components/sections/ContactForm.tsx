@@ -82,7 +82,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status.kind === "sending"}
-        className="bg-accent-gradient inline-flex h-12 w-full items-center justify-center gap-2 rounded-md px-6 font-display text-sm font-bold tracking-wide text-white uppercase shadow-lg shadow-orange-900/15 transition hover:brightness-110 disabled:opacity-60"
+        className="bg-accent-gradient inline-flex h-12 w-full items-center justify-center gap-2 rounded-md px-6 font-display text-sm font-bold tracking-wide text-on-accent uppercase shadow-lg shadow-accent/20 transition hover:brightness-110 disabled:opacity-60"
       >
         {status.kind === "sending" ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
         {status.kind === "sending" ? "Sending…" : "Send message"}

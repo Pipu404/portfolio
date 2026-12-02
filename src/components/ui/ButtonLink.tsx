@@ -3,8 +3,8 @@ type ButtonLinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
 };
 
 const variants = {
-  primary: "bg-accent-gradient text-white shadow-lg shadow-orange-900/15 hover:brightness-110",
-  solid: "bg-accent text-white shadow-md shadow-orange-900/10 hover:brightness-110",
+  primary: "bg-accent-gradient text-on-accent shadow-lg shadow-accent/20 hover:brightness-110",
+  solid: "bg-accent text-on-accent shadow-md shadow-accent/15 hover:brightness-110",
   outline: "border border-border-strong bg-surface/60 text-foreground hover:border-accent hover:text-accent",
 };
 

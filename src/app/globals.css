@@ -2,7 +2,7 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Warm cream paper, soft cards and a rust-orange accent. */
+/* Warm cream paper, soft cards and a deep navy accent. Dark mode flips to navy surfaces with a light-blue accent. */
 :root {
   --background: #f3eee3;
   --surface: #faf7f0;
@@ -12,27 +12,29 @@
   --subtle: #8a857a;
   --border: rgba(20, 19, 17, 0.08);
   --border-strong: rgba(20, 19, 17, 0.16);
-  --accent: #c2410c;
-  --accent-soft: rgba(217, 84, 30, 0.1);
-  --accent-from: #d9541e;
-  --accent-via: #b84112;
-  --accent-to: #8c330b;
+  --accent: #2d4a8a;
+  --accent-soft: rgba(45, 74, 138, 0.1);
+  --accent-from: #141b2d;
+  --accent-via: #22356b;
+  --accent-to: #2d4a8a;
+  --on-accent: #ffffff;
 }
 
 .dark {
-  --background: #12100d;
-  --surface: #1b1814;
-  --surface-2: #25211b;
-  --foreground: #f3eee3;
-  --muted: #b3ab9c;
-  --subtle: #7d766a;
-  --border: rgba(243, 238, 227, 0.08);
-  --border-strong: rgba(243, 238, 227, 0.16);
-  --accent: #f0703a;
-  --accent-soft: rgba(240, 112, 58, 0.12);
-  --accent-from: #f0703a;
-  --accent-via: #e0581f;
-  --accent-to: #c2410c;
+  --background: #0b1020;
+  --surface: #141b2d;
+  --surface-2: #1c2540;
+  --foreground: #eef1f8;
+  --muted: #a9b3c9;
+  --subtle: #6f7a93;
+  --border: rgba(238, 241, 248, 0.08);
+  --border-strong: rgba(238, 241, 248, 0.16);
+  --accent: #9db4e8;
+  --accent-soft: rgba(157, 180, 232, 0.12);
+  --accent-from: #9db4e8;
+  --accent-via: #b4c6ef;
+  --accent-to: #c9d6f5;
+  --on-accent: #141b2d;
 }
 
 @theme inline {
@@ -46,6 +48,7 @@
   --color-border-strong: var(--border-strong);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
   --font-sans: var(--font-inter);
   --font-display: var(--font-space-grotesk);
   --font-mono: var(--font-jetbrains-mono);
@@ -113,5 +116,5 @@ body {
 
 ::selection {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }

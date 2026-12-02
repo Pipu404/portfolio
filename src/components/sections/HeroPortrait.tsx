@@ -10,7 +10,7 @@ export function HeroPortrait() {
       <div className="absolute inset-[9%] rounded-full border border-accent/20" aria-hidden />
 
       <div className="animate-orbit absolute inset-0" aria-hidden>
-        <span className="absolute top-[14%] right-[6%] size-3 rounded-full bg-accent shadow-lg shadow-orange-600/40" />
+        <span className="absolute top-[14%] right-[6%] size-3 rounded-full bg-accent shadow-lg shadow-accent/40" />
         <span className="absolute bottom-[8%] left-[44%] size-2.5 rounded-full bg-accent" />
       </div>
       <div className="animate-orbit-reverse absolute inset-[9%]" aria-hidden>

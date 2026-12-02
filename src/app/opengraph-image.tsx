@@ -20,9 +20,9 @@ export default function OpengraphImage() {
           color: "#141311",
         }}
       >
-        <div style={{ fontSize: 96, color: "#c2410c", fontFamily: "monospace" }}>{"</>"}</div>
+        <div style={{ fontSize: 96, color: "#2d4a8a", fontFamily: "monospace" }}>{"</>"}</div>
         <div style={{ fontSize: 72, fontWeight: 700, marginTop: 16 }}>{profile.name}</div>
-        <div style={{ fontSize: 40, color: "#c2410c", marginTop: 12 }}>
+        <div style={{ fontSize: 40, color: "#2d4a8a", marginTop: 12 }}>
           {`${profile.title} · ${profile.subtitle}`}
         </div>
         <div style={{ fontSize: 28, color: "#555550", marginTop: 24 }}>

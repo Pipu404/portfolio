@@ -6,16 +6,16 @@ import { Reveal } from "@/components/ui/Reveal";
 import { projects, type Project } from "@/data/projects";
 
 const covers: Record<string, { icon: React.ReactNode; tint: string }> = {
-  "knights-realm": { icon: <Crown size={44} />, tint: "from-orange-500/25 via-amber-400/10" },
-  corehead: { icon: <LayoutTemplate size={44} />, tint: "from-rose-500/20 via-orange-400/10" },
-  "mushroom-biz": { icon: <Sprout size={44} />, tint: "from-lime-500/20 via-amber-400/10" },
-  "robotic-pet-dog": { icon: <Bot size={44} />, tint: "from-sky-500/20 via-orange-400/10" },
+  "knights-realm": { icon: <Crown size={44} />, tint: "from-blue-900/20 via-indigo-400/10" },
+  corehead: { icon: <LayoutTemplate size={44} />, tint: "from-indigo-700/20 via-sky-400/10" },
+  "mushroom-biz": { icon: <Sprout size={44} />, tint: "from-emerald-700/15 via-sky-400/10" },
+  "robotic-pet-dog": { icon: <Bot size={44} />, tint: "from-sky-700/20 via-indigo-400/10" },
 };
 
 function Cover({ project }: { project: Project }) {
   const cover = covers[project.slug];
   return (
-    <div className={`relative flex aspect-[16/9] items-center justify-center overflow-hidden bg-gradient-to-br ${cover?.tint ?? "from-orange-500/20"} to-transparent`}>
+    <div className={`relative flex aspect-[16/9] items-center justify-center overflow-hidden bg-gradient-to-br ${cover?.tint ?? "from-blue-900/20"} to-transparent`}>
       {project.image ? (
         <Image src={project.image} alt={`${project.title} screenshot`} fill className="object-cover" sizes="(min-width: 1024px) 360px, 100vw" />
       ) : (
@@ -32,7 +32,7 @@ function Cover({ project }: { project: Project }) {
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
     <Reveal delay={(index % 3) * 0.08} className="h-full">
-      <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-sm shadow-black/[0.03] transition hover:-translate-y-1 hover:shadow-xl hover:shadow-orange-900/10">
+      <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-sm shadow-black/[0.03] transition hover:-translate-y-1 hover:shadow-xl hover:shadow-accent/15">
         <Cover project={project} />
         <div className="flex flex-1 flex-col p-6">
           <p className="font-mono text-[10px] tracking-widest text-accent uppercase">{project.role}</p>
