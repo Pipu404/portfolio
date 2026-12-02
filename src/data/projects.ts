@@ -56,7 +56,7 @@ export const projects: Project[] = [
     ],
     role: "Team leader & full-stack developer",
     status: "Team lead",
-    image: "/projects/corehead-cover-v3.webp",
+    image: "/projects/corehead-cover-v4.webp",
     tech: ["Next.js", "React", "Tailwind CSS", "Node.js", "Express.js", "Prisma", "PostgreSQL"],
     links: [
       { label: "Frontend", href: "https://github.com/DehamiDiv/corehead-frontend" },
