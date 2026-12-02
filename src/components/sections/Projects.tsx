@@ -1,118 +1,71 @@
 import Image from "next/image";
+import { ArrowUpRight, Bot, Crown, LayoutTemplate, Sprout } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
-import { ArrowUpRight } from "lucide-react";
-import { Accent, Section } from "@/components/ui/Section";
+import { Accent, Pill, Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { projects, type Project } from "@/data/projects";
 
-function ProjectLinks({ links }: { links: Project["links"] }) {
-  if (links.length === 0) return null;
+const covers: Record<string, { icon: React.ReactNode; tint: string }> = {
+  "knights-realm": { icon: <Crown size={44} />, tint: "from-orange-500/25 via-amber-400/10" },
+  corehead: { icon: <LayoutTemplate size={44} />, tint: "from-rose-500/20 via-orange-400/10" },
+  "mushroom-biz": { icon: <Sprout size={44} />, tint: "from-lime-500/20 via-amber-400/10" },
+  "robotic-pet-dog": { icon: <Bot size={44} />, tint: "from-sky-500/20 via-orange-400/10" },
+};
+
+function Cover({ project }: { project: Project }) {
+  const cover = covers[project.slug];
   return (
-    <div className="flex flex-wrap gap-2">
-      {links.map((l) => (
-        <a
-          key={l.href}
-          href={l.href}
-          target="_blank"
-          rel="noreferrer"
-          className="group inline-flex items-center gap-1.5 rounded-full border border-border px-3.5 py-1.5 text-xs font-medium text-muted transition-colors hover:border-border-strong hover:text-foreground"
-        >
-          {l.href.includes("github.com") && <FaGithub size={13} />}
-          {l.label}
-          <ArrowUpRight size={13} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-        </a>
-      ))}
+    <div className={`relative flex aspect-[16/9] items-center justify-center overflow-hidden bg-gradient-to-br ${cover?.tint ?? "from-orange-500/20"} to-transparent`}>
+      {project.image ? (
+        <Image src={project.image} alt={`${project.title} screenshot`} fill className="object-cover" sizes="(min-width: 1024px) 360px, 100vw" />
+      ) : (
+        <span className="text-accent transition-transform duration-500 group-hover:scale-110">{cover?.icon}</span>
+      )}
+      <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-foreground/85 px-2.5 py-1 text-[11px] font-semibold text-background">
+        <span className="size-1.5 rounded-full bg-accent" aria-hidden />
+        {project.status}
+      </span>
     </div>
   );
 }
 
-function TechList({ tech }: { tech: string[] }) {
+function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
-    <ul className="flex flex-wrap gap-x-3 gap-y-1.5 font-mono text-xs text-subtle">
-      {tech.map((t) => (
-        <li key={t}>{t}</li>
-      ))}
-    </ul>
-  );
-}
-
-function FeaturedProject({ project }: { project: Project }) {
-  return (
-    <Reveal>
-      <article className="group overflow-hidden rounded-3xl border border-border bg-surface transition-colors hover:border-border-strong">
-        <div className="grid lg:grid-cols-[1.05fr_1fr]">
-          <div className="relative flex min-h-64 items-center justify-center overflow-hidden border-b border-border bg-gradient-to-br from-indigo-500/15 via-transparent to-sky-500/10 lg:border-r lg:border-b-0">
-            {project.image ? (
-              <Image src={project.image} alt={`${project.title} screenshot`} fill className="object-cover" sizes="(min-width: 1024px) 560px, 100vw" />
-            ) : (
-              <div className="w-3/4 max-w-sm rounded-xl border border-border bg-background/70 p-4 shadow-xl shadow-black/10 backdrop-blur transition-transform duration-500 group-hover:-translate-y-1">
-                <div className="flex gap-1.5">
-                  <span className="size-2 rounded-full bg-border-strong" />
-                  <span className="size-2 rounded-full bg-border-strong" />
-                  <span className="size-2 rounded-full bg-border-strong" />
-                </div>
-                <div className="mt-4 space-y-2.5">
-                  <div className="h-2.5 w-2/3 rounded-full bg-border-strong" />
-                  <div className="h-2.5 w-full rounded-full bg-border" />
-                  <div className="h-2.5 w-5/6 rounded-full bg-border" />
-                  <div className="mt-4 grid grid-cols-3 gap-2">
-                    <div className="h-12 rounded-lg bg-accent-soft" />
-                    <div className="h-12 rounded-lg bg-border" />
-                    <div className="h-12 rounded-lg bg-border" />
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-          <div className="p-8 sm:p-10">
-            <p className="font-mono text-[11px] tracking-wider text-accent uppercase">Featured · {project.role}</p>
-            <h3 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">{project.title}</h3>
-            <p className="mt-4 leading-relaxed text-muted">{project.summary}</p>
-            <ul className="mt-6 space-y-2.5">
-              {project.highlights.map((h) => (
-                <li key={h} className="flex gap-3 text-sm leading-relaxed text-muted">
-                  <span className="mt-2 size-1 shrink-0 rounded-full bg-accent" aria-hidden />
-                  {h}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8 border-t border-border pt-6">
-              <TechList tech={project.tech} />
-            </div>
-            <div className="mt-6">
-              <ProjectLinks links={project.links} />
-            </div>
-          </div>
-        </div>
-      </article>
-    </Reveal>
-  );
-}
-
-function ProjectRow({ project, index }: { project: Project; index: number }) {
-  return (
-    <Reveal delay={index * 0.06}>
-      <article className="group grid gap-6 border-b border-border py-10 transition-colors md:grid-cols-[4rem_1fr_1.2fr] md:gap-10">
-        <span className="font-mono text-sm text-subtle">{String(index + 2).padStart(2, "0")}</span>
-        <div>
-          <h3 className="text-xl font-semibold tracking-tight">{project.title}</h3>
-          <p className="mt-1.5 font-mono text-[11px] tracking-wider text-accent uppercase">{project.role}</p>
-          <div className="mt-5">
-            <ProjectLinks links={project.links} />
-          </div>
-        </div>
-        <div>
-          <p className="leading-relaxed text-muted">{project.summary}</p>
-          <ul className="mt-4 space-y-2">
-            {project.highlights.map((h) => (
-              <li key={h} className="flex gap-3 text-sm leading-relaxed text-muted">
-                <span className="mt-2 size-1 shrink-0 rounded-full bg-border-strong" aria-hidden />
+    <Reveal delay={(index % 3) * 0.08} className="h-full">
+      <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-sm shadow-black/[0.03] transition hover:-translate-y-1 hover:shadow-xl hover:shadow-orange-900/10">
+        <Cover project={project} />
+        <div className="flex flex-1 flex-col p-6">
+          <p className="font-mono text-[10px] tracking-widest text-accent uppercase">{project.role}</p>
+          <h3 className="mt-2 font-display text-xl leading-snug font-bold">{project.title}</h3>
+          <p className="mt-3 text-sm leading-relaxed text-muted">{project.summary}</p>
+          <ul className="mt-4 space-y-1.5">
+            {project.highlights.slice(0, 3).map((h) => (
+              <li key={h} className="flex gap-2 text-sm leading-relaxed text-muted">
+                <span className="mt-2 size-1 shrink-0 rounded-full bg-accent" aria-hidden />
                 {h}
               </li>
             ))}
           </ul>
-          <div className="mt-5">
-            <TechList tech={project.tech} />
+          <div className="mt-5 flex flex-wrap gap-1.5">
+            {project.tech.slice(0, 6).map((t) => (
+              <Pill key={t}>{t}</Pill>
+            ))}
+            {project.tech.length > 6 && (
+              <span className="self-center px-1 text-xs text-subtle">+{project.tech.length - 6} more</span>
+            )}
+          </div>
+          <div className="mt-auto flex flex-wrap gap-4 border-t border-border pt-5 [&:not(:has(a))]:hidden">
+            {project.links.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 font-display text-sm font-bold text-accent hover:underline"
+              >
+                <FaGithub size={14} /> {l.label} <ArrowUpRight size={14} />
+              </a>
+            ))}
           </div>
         </div>
       </article>
@@ -121,29 +74,22 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
 }
 
 export function Projects() {
-  const featured = projects.filter((p) => p.featured);
-  const rest = projects.filter((p) => !p.featured);
-
   return (
     <Section
       id="projects"
-      index="02"
+      index="03"
       label="Selected work"
+      center
       title={
         <>
-          Projects I&apos;ve <Accent>designed</Accent> and built.
+          Projects I&apos;ve <Accent>designed & built</Accent>
         </>
       }
-      intro="A few things I've shipped — from real-time multiplayer systems to business tools and embedded hardware."
+      intro="From real-time multiplayer platforms to business tools and embedded hardware."
     >
-      <div className="space-y-6">
-        {featured.map((p) => (
-          <FeaturedProject key={p.slug} project={p} />
-        ))}
-      </div>
-      <div className="mt-10 border-t border-border">
-        {rest.map((p, i) => (
-          <ProjectRow key={p.slug} project={p} index={i} />
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {projects.map((p, i) => (
+          <ProjectCard key={p.slug} project={p} index={i} />
         ))}
       </div>
     </Section>

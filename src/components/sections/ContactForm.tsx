@@ -7,7 +7,7 @@ import { contactSchema } from "@/lib/contact-schema";
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent" } | { kind: "error"; message: string };
 
 const fieldClass =
-  "w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground placeholder:text-subtle transition-colors focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent-soft";
+  "w-full rounded-lg border border-border bg-background/70 px-4 py-3 text-foreground placeholder:text-subtle transition-colors focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent-soft";
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
@@ -40,15 +40,15 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-5 rounded-3xl border border-border bg-surface p-6 sm:p-8">
+    <form onSubmit={onSubmit} noValidate className="space-y-5 rounded-2xl border border-border bg-surface p-6 shadow-sm shadow-black/[0.03] sm:p-8">
       <div>
-        <label htmlFor="name" className="mb-2 block font-mono text-[11px] tracking-wider text-subtle uppercase">
+        <label htmlFor="name" className="mb-2 block font-mono text-[11px] tracking-widest text-subtle uppercase">
           Name
         </label>
         <input id="name" name="name" autoComplete="name" required className={fieldClass} placeholder="Your name" />
       </div>
       <div>
-        <label htmlFor="email" className="mb-2 block font-mono text-[11px] tracking-wider text-subtle uppercase">
+        <label htmlFor="email" className="mb-2 block font-mono text-[11px] tracking-widest text-subtle uppercase">
           Email
         </label>
         <input
@@ -62,7 +62,7 @@ export function ContactForm() {
         />
       </div>
       <div>
-        <label htmlFor="message" className="mb-2 block font-mono text-[11px] tracking-wider text-subtle uppercase">
+        <label htmlFor="message" className="mb-2 block font-mono text-[11px] tracking-widest text-subtle uppercase">
           Message
         </label>
         <textarea
@@ -82,7 +82,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status.kind === "sending"}
-        className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-foreground px-6 text-sm font-medium text-background transition hover:opacity-85 disabled:opacity-60"
+        className="bg-accent-gradient inline-flex h-12 w-full items-center justify-center gap-2 rounded-md px-6 font-display text-sm font-bold tracking-wide text-white uppercase shadow-lg shadow-orange-900/15 transition hover:brightness-110 disabled:opacity-60"
       >
         {status.kind === "sending" ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
         {status.kind === "sending" ? "Sending…" : "Send message"}

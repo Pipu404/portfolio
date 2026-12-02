@@ -13,6 +13,10 @@ export function Footer() {
     <footer className="border-t border-border">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-10 text-sm text-subtle sm:flex-row sm:px-6">
         <p>
+          <span className="font-display font-bold text-foreground">
+            {profile.name.split(" ")[0]}
+            <span className="text-accent"> •</span>
+          </span>{" "}
           © 2026 {profile.name}. Designed &amp; built with Next.js.
         </p>
         <div className="flex items-center gap-1">
@@ -23,7 +27,7 @@ export function Footer() {
               target={l.external ? "_blank" : undefined}
               rel={l.external ? "noreferrer" : undefined}
               aria-label={l.label}
-              className="rounded-full p-2.5 transition-colors hover:bg-surface-2 hover:text-foreground"
+              className="rounded-md border border-border p-2.5 transition-colors hover:border-accent hover:text-accent"
             >
               {l.icon}
             </a>

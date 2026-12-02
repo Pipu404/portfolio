@@ -6,6 +6,7 @@ export type Project = {
   role: string;
   tech: string[];
   links: { label: string; href: string }[];
+  status: string;
   image?: string;
   featured?: boolean;
 };
@@ -24,6 +25,7 @@ export const projects: Project[] = [
       "Responsive UI that keeps the board, both players and the latest move on a phone screen",
     ],
     role: "Full-stack developer",
+    status: "Featured",
     tech: [
       "Next.js",
       "React",
@@ -52,6 +54,7 @@ export const projects: Project[] = [
       "Layout configuration validation and dynamic layout resolution",
     ],
     role: "Team leader & full-stack developer",
+    status: "Team lead",
     tech: ["Next.js", "React", "Tailwind CSS", "Node.js", "Express.js", "Prisma", "PostgreSQL"],
     links: [
       { label: "Frontend", href: "https://github.com/Pipu404/corehead-frontend" },
@@ -69,6 +72,7 @@ export const projects: Project[] = [
       "Designed and built the whole app solo — planning, frontend, backend and database integration",
     ],
     role: "Solo project · Full-stack developer",
+    status: "Solo build",
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     links: [{ label: "GitHub", href: "https://github.com/Pipu404/mushroom-biz-app" }],
   },
@@ -83,6 +87,7 @@ export const projects: Project[] = [
       "Programmed movements with servo motors and microcontrollers",
     ],
     role: "Hardware & embedded developer",
+    status: "Hardware",
     tech: ["Arduino", "C/C++", "Sensors", "Servo Motors"],
     links: [],
   },

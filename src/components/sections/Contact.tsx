@@ -1,12 +1,14 @@
-import { ArrowUpRight } from "lucide-react";
-import { Accent, Section } from "@/components/ui/Section";
+import { ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
+import { Accent, Card, Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { profile } from "@/data/profile";
 import { ContactForm } from "./ContactForm";
 
 const channels = [
-  { label: "GitHub", value: "github.com/Pipu404", href: profile.github },
-  { label: "LinkedIn", value: "in/pipuni-piyasooriya", href: profile.linkedin },
+  { label: "Email", value: profile.email, href: `mailto:${profile.email}`, icon: <Mail size={18} /> },
+  { label: "GitHub", value: "github.com/Pipu404", href: profile.github, icon: <FaGithub size={18} /> },
+  { label: "LinkedIn", value: "in/pipuni-piyasooriya", href: profile.linkedin, icon: <FaLinkedin size={18} /> },
 ];
 
 export function Contact() {
@@ -15,45 +17,42 @@ export function Contact() {
       id="contact"
       index="05"
       label="Contact"
+      center
       title={
         <>
-          Let&apos;s build something <Accent>great</Accent> together.
+          Let&apos;s build something <Accent>great together</Accent>
         </>
       }
-      intro="I'm looking for software engineering internship opportunities. If you have a role, a project or just want to talk tech, my inbox is open."
+      intro="I'm looking for software engineering internship opportunities. Have a role, a project or a question? My inbox is open."
     >
-      <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+      <div className="grid gap-6 lg:grid-cols-[1fr_1.3fr]">
         <Reveal>
-          <a
-            href={`mailto:${profile.email}`}
-            className="group inline-flex items-center gap-2 text-xl font-medium break-all underline decoration-border-strong underline-offset-8 transition-colors hover:decoration-accent sm:text-2xl"
-          >
-            {profile.email}
-            <ArrowUpRight size={20} className="shrink-0 text-subtle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </a>
-          <dl className="mt-10 border-t border-border">
-            {channels.map((c) => (
-              <div key={c.label} className="flex items-center justify-between border-b border-border py-4">
-                <dt className="font-mono text-xs tracking-wider text-subtle uppercase">{c.label}</dt>
-                <dd>
+          <Card className="h-full">
+            <h3 className="font-display text-xl font-bold">Reach me directly</h3>
+            <ul className="mt-6 space-y-3">
+              {channels.map((c) => (
+                <li key={c.label}>
                   <a
                     href={c.href}
-                    target="_blank"
+                    target={c.href.startsWith("http") ? "_blank" : undefined}
                     rel="noreferrer"
-                    className="group inline-flex items-center gap-1 text-sm text-muted hover:text-foreground"
+                    className="group flex items-center gap-4 rounded-xl border border-border bg-background/60 p-4 transition hover:border-accent/50"
                   >
-                    {c.value}
-                    <ArrowUpRight size={14} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">{c.icon}</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-mono text-[10px] tracking-widest text-subtle uppercase">{c.label}</span>
+                      <span className="block truncate font-medium">{c.value}</span>
+                    </span>
+                    <ArrowUpRight size={16} className="shrink-0 text-subtle transition group-hover:text-accent" />
                   </a>
-                </dd>
-              </div>
-            ))}
-            <div className="flex items-center justify-between border-b border-border py-4">
-              <dt className="font-mono text-xs tracking-wider text-subtle uppercase">Based in</dt>
-              <dd className="text-sm text-muted">{profile.location}</dd>
-            </div>
-          </dl>
-          <p className="mt-6 text-sm text-subtle">References available on request.</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 flex items-center gap-2 text-sm text-muted">
+              <MapPin size={15} className="text-accent" /> {profile.location}
+            </p>
+            <p className="mt-2 text-sm text-subtle">References available on request.</p>
+          </Card>
         </Reveal>
         <Reveal delay={0.1}>
           <ContactForm />

@@ -1,53 +1,75 @@
+import { Award, Medal, Trophy, Users } from "lucide-react";
 import { Accent, Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
-import { education, leadership, type TimelineItem } from "@/data/experience";
-import { achievements } from "@/data/achievements";
+import { leadership } from "@/data/experience";
+import { achievements, type Achievement } from "@/data/achievements";
 
-function TimelineList({ heading, items }: { heading: string; items: TimelineItem[] }) {
-  return (
-    <Reveal>
-      <h3 className="font-mono text-xs tracking-wider text-subtle uppercase">{heading}</h3>
-      <ol className="mt-6 border-t border-border">
-        {items.map((item) => (
-          <li key={item.title + item.org} className="grid gap-1 border-b border-border py-5 sm:grid-cols-[1fr_auto] sm:gap-6">
-            <div>
-              <p className="font-medium">{item.title}</p>
-              <p className="mt-0.5 text-sm text-muted">{item.org}</p>
-            </div>
-            {item.period && <p className="font-mono text-xs text-subtle sm:pt-1">{item.period}</p>}
-          </li>
-        ))}
-      </ol>
-    </Reveal>
-  );
-}
+const achievementIcons: Record<Achievement["kind"], React.ReactNode> = {
+  award: <Trophy size={18} />,
+  competition: <Award size={18} />,
+  sport: <Medal size={18} />,
+};
 
 export function Journey() {
   return (
     <Section
       id="journey"
       index="04"
-      label="Journey"
+      label="Leadership & recognition"
+      center
       title={
         <>
-          Education, leadership and <Accent>recognition.</Accent>
+          Leading teams, <Accent>earning trust</Accent>
         </>
       }
+      intro="Roles I've taken on beyond the classroom, and the recognition that followed."
     >
-      <div className="grid gap-16 lg:grid-cols-2">
-        <TimelineList heading="Education" items={education} />
-        <TimelineList heading="Leadership & volunteering" items={leadership} />
-      </div>
+      <ol className="relative mx-auto max-w-4xl before:absolute before:top-0 before:bottom-0 before:left-4 before:w-0.5 before:bg-accent/40 md:before:left-1/2 md:before:-translate-x-1/2">
+        {leadership.map((item, i) => {
+          const right = i % 2 === 1;
+          return (
+            <li key={item.title + item.org} className="relative pb-10 pl-12 last:pb-0 md:grid md:grid-cols-2 md:gap-14 md:pl-0">
+              <span
+                className="absolute top-6 left-4 flex size-4 -translate-x-1/2 items-center justify-center rounded-full border-2 border-accent bg-background md:left-1/2"
+                aria-hidden
+              >
+                <span className="size-1.5 rounded-full bg-accent" />
+              </span>
+              <Reveal className={right ? "md:col-start-2" : "md:col-start-1"}>
+                <div className="rounded-2xl border border-border bg-surface p-6 shadow-sm shadow-black/[0.03]">
+                  <div className="flex items-center gap-3">
+                    <span className="flex size-9 items-center justify-center rounded-lg bg-accent-soft text-accent">
+                      <Users size={17} />
+                    </span>
+                    <div>
+                      {item.period && (
+                        <p className="font-mono text-[10px] tracking-widest text-subtle uppercase">● {item.period}</p>
+                      )}
+                      <p className="text-sm font-medium text-accent">{item.org}</p>
+                    </div>
+                  </div>
+                  <h3 className="mt-4 font-display text-lg font-bold">{item.title}</h3>
+                </div>
+              </Reveal>
+            </li>
+          );
+        })}
+      </ol>
 
       <Reveal className="mt-20">
-        <h3 id="achievements" className="font-mono text-xs tracking-wider text-subtle uppercase">
-          Achievements
+        <h3 id="achievements" className="text-center font-mono text-xs tracking-widest text-accent uppercase">
+          [ Achievements ]
         </h3>
-        <ul className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {achievements.map((a) => (
-            <li key={a.title} className="bg-background p-6 transition-colors hover:bg-surface">
-              <p className="font-medium leading-snug">{a.title}</p>
-              <p className="mt-2 text-sm text-muted">{a.detail}</p>
+            <li key={a.title} className="flex gap-4 rounded-2xl border border-border bg-surface p-5 shadow-sm shadow-black/[0.03]">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">
+                {achievementIcons[a.kind]}
+              </span>
+              <div>
+                <p className="leading-snug font-semibold">{a.title}</p>
+                <p className="mt-1 text-sm text-muted">{a.detail}</p>
+              </div>
             </li>
           ))}
         </ul>

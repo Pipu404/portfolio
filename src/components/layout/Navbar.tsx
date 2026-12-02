@@ -1,17 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Download, Menu, X } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 import { profile } from "@/data/profile";
 
 export const navItems = [
   { href: "#about", label: "About" },
-  { href: "#projects", label: "Work" },
   { href: "#skills", label: "Skills" },
+  { href: "#projects", label: "Projects" },
   { href: "#journey", label: "Journey" },
   { href: "#contact", label: "Contact" },
 ];
+
+const sectionIds = navItems.map((i) => i.href.slice(1));
 
 function useActiveSection(ids: string[]) {
   const [active, setActive] = useState<string | null>(null);
@@ -34,21 +36,31 @@ function useActiveSection(ids: string[]) {
   return active;
 }
 
-const sectionIds = navItems.map((i) => i.href.slice(1));
-
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const active = useActiveSection(sectionIds);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="fixed inset-x-0 top-4 z-40 px-4">
-      <nav className="mx-auto flex h-14 max-w-3xl items-center justify-between rounded-full border border-border bg-background/70 pr-2 pl-5 shadow-lg shadow-black/5 backdrop-blur-xl">
-        <a href="#top" className="text-sm font-semibold tracking-tight">
+    <header
+      className={`fixed inset-x-0 top-0 z-40 transition-colors ${
+        scrolled || open ? "border-b border-border bg-background/85 backdrop-blur-md" : "border-b border-transparent"
+      }`}
+    >
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <a href="#top" className="font-display text-xl font-bold tracking-tight">
           {profile.name.split(" ")[0]}
-          <span className="text-accent">.</span>
+          <span className="text-accent"> •</span>
         </a>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-7 lg:flex">
           {navItems.map((item) => {
             const isActive = active === item.href.slice(1);
             return (
@@ -56,22 +68,30 @@ export function Navbar() {
                 <a
                   href={item.href}
                   aria-current={isActive ? "true" : undefined}
-                  className={`rounded-full px-3.5 py-1.5 text-sm transition-colors ${
-                    isActive ? "bg-accent-soft text-foreground" : "text-muted hover:text-foreground"
+                  className={`relative py-2 text-sm tracking-wide uppercase transition-colors ${
+                    isActive ? "text-accent" : "text-muted hover:text-foreground"
                   }`}
                 >
                   {item.label}
+                  {isActive && <span className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-accent" aria-hidden />}
                 </a>
               </li>
             );
           })}
         </ul>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-2">
           <ThemeToggle />
+          <a
+            href={profile.cv}
+            download
+            className="bg-accent-gradient hidden h-10 items-center gap-2 rounded-md px-4 font-display text-xs font-bold tracking-wide text-white uppercase shadow-md shadow-orange-900/15 transition hover:brightness-110 sm:inline-flex"
+          >
+            Download CV <Download size={15} />
+          </a>
           <button
             type="button"
-            className="inline-flex size-9 items-center justify-center rounded-full text-muted hover:text-foreground md:hidden"
+            className="inline-flex size-10 items-center justify-center rounded-md border border-border text-muted lg:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -83,16 +103,13 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <ul
-          id="mobile-menu"
-          className="mx-auto mt-2 max-w-3xl rounded-2xl border border-border bg-background p-2 shadow-lg shadow-black/10 md:hidden"
-        >
+        <ul id="mobile-menu" className="border-t border-border px-4 py-2 lg:hidden">
           {navItems.map((item) => (
             <li key={item.href}>
               <a
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="block rounded-xl px-4 py-3 text-muted hover:bg-surface-2 hover:text-foreground"
+                className="block py-3 text-sm tracking-wide text-muted uppercase hover:text-accent"
               >
                 {item.label}
               </a>

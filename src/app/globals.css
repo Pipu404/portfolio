@@ -2,33 +2,37 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Quiet zinc neutrals, hairline borders and one restrained indigo accent. */
+/* Warm cream paper, soft cards and a rust-orange accent. */
 :root {
-  --background: #fafaf9;
-  --surface: #ffffff;
-  --surface-2: #f4f4f5;
-  --foreground: #18181b;
-  --muted: #52525b;
-  --subtle: #a1a1aa;
-  --border: rgba(24, 24, 27, 0.08);
-  --border-strong: rgba(24, 24, 27, 0.16);
-  --accent: #4f46e5;
-  --accent-soft: rgba(79, 70, 229, 0.08);
-  --glow: rgba(99, 102, 241, 0.12);
+  --background: #f3eee3;
+  --surface: #faf7f0;
+  --surface-2: #ece5d6;
+  --foreground: #141311;
+  --muted: #555550;
+  --subtle: #8a857a;
+  --border: rgba(20, 19, 17, 0.08);
+  --border-strong: rgba(20, 19, 17, 0.16);
+  --accent: #c2410c;
+  --accent-soft: rgba(217, 84, 30, 0.1);
+  --accent-from: #d9541e;
+  --accent-via: #b84112;
+  --accent-to: #8c330b;
 }
 
 .dark {
-  --background: #09090b;
-  --surface: #0f0f12;
-  --surface-2: #141418;
-  --foreground: #f4f4f5;
-  --muted: #a1a1aa;
-  --subtle: #71717a;
-  --border: rgba(255, 255, 255, 0.07);
-  --border-strong: rgba(255, 255, 255, 0.14);
-  --accent: #a5b4fc;
-  --accent-soft: rgba(165, 180, 252, 0.08);
-  --glow: rgba(99, 102, 241, 0.18);
+  --background: #12100d;
+  --surface: #1b1814;
+  --surface-2: #25211b;
+  --foreground: #f3eee3;
+  --muted: #b3ab9c;
+  --subtle: #7d766a;
+  --border: rgba(243, 238, 227, 0.08);
+  --border-strong: rgba(243, 238, 227, 0.16);
+  --accent: #f0703a;
+  --accent-soft: rgba(240, 112, 58, 0.12);
+  --accent-from: #f0703a;
+  --accent-via: #e0581f;
+  --accent-to: #c2410c;
 }
 
 @theme inline {
@@ -43,14 +47,13 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --font-sans: var(--font-inter);
-  --font-display: var(--font-inter);
-  --font-serif: var(--font-instrument-serif);
+  --font-display: var(--font-space-grotesk);
   --font-mono: var(--font-jetbrains-mono);
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
+  scroll-padding-top: 5.5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -62,15 +65,53 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-feature-settings: "cv11", "ss01";
 }
 
-/* Soft light pooled at the top of the page. */
-.page-glow {
-  background: radial-gradient(60rem 30rem at 50% -10%, var(--glow), transparent 70%);
+.text-gradient {
+  background-image: linear-gradient(to right, var(--accent-from), var(--accent-via), var(--accent-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-accent-gradient {
+  background-image: linear-gradient(to right, var(--accent-from), var(--accent-via));
+}
+
+/* Slow orbit for the dots around the hero portrait. */
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit {
+  animation: orbit 40s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbit 60s linear infinite reverse;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-caret {
+  animation: blink 1s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orbit,
+  .animate-orbit-reverse,
+  .animate-caret {
+    animation: none;
+  }
 }
 
 ::selection {
   background: var(--accent);
-  color: var(--background);
+  color: #fff;
 }
