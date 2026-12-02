@@ -8,6 +8,8 @@ export type Project = {
   links: { label: string; href: string }[];
   status: string;
   image?: string;
+  // Extra photos shown as thumbnails under the cover.
+  gallery?: { src: string; alt: string }[];
   featured?: boolean;
 };
 
@@ -140,7 +142,7 @@ export const projects: Project[] = [
     slug: "robotic-pet-dog",
     title: "Robotic Pet Dog",
     summary:
-      "An interactive robotic pet dog prototype built as a first-year hardware and embedded systems project.",
+      "An interactive robotic pet dog prototype built as a first-year hardware and embedded systems project, exhibited at FIT EXPO 2025.",
     highlights: [
       "Power supply management for stable power to all components",
       "Touch sensor integration so the robot responds to interaction",
@@ -148,8 +150,12 @@ export const projects: Project[] = [
     ],
     role: "Hardware & embedded developer",
     status: "Hardware",
-    image: "/projects/robotic-pet-dog.webp",
+    image: "/projects/robotic-pet-dog-expo.webp",
+    gallery: [
+      { src: "/projects/robotic-pet-dog-balcony.webp", alt: "The robotic pet dog on a balcony ledge" },
+      { src: "/projects/robotic-pet-dog-garden.webp", alt: "The robotic pet dog outdoors with trees behind it" },
+    ],
     tech: ["Arduino", "C/C++", "Sensors", "Servo Motors"],
-    links: [],
+    links: [{ label: "Demo video", href: "https://www.facebook.com/reel/1319823102834337" }],
   },
 ];

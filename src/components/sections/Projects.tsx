@@ -1,4 +1,5 @@
-import { ArrowUpRight, Globe } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, Globe, PlayCircle } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 import { Accent, Pill, Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
@@ -10,6 +11,21 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
     <Reveal delay={(index % 3) * 0.08} className="h-full">
       <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-sm shadow-black/[0.03] transition hover:-translate-y-1 hover:shadow-xl hover:shadow-accent/15">
         <ProjectCover project={project} />
+        {project.gallery && (
+          <div className="grid grid-cols-2 gap-2 px-6 pt-4">
+            {project.gallery.map((g) => (
+              <a
+                key={g.src}
+                href={g.src}
+                target="_blank"
+                rel="noreferrer"
+                className="relative block aspect-[4/3] overflow-hidden rounded-lg border border-border"
+              >
+                <Image src={g.src} alt={g.alt} fill sizes="(min-width: 1024px) 180px, 45vw" className="object-cover transition-transform duration-300 hover:scale-105" />
+              </a>
+            ))}
+          </div>
+        )}
         <div className="flex flex-1 flex-col p-6">
           <p className="font-mono text-[10px] tracking-widest text-accent uppercase">{project.role}</p>
           <h3 className="mt-2 font-display text-xl leading-snug font-bold">{project.title}</h3>
@@ -39,7 +55,14 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 font-display text-sm font-bold text-accent hover:underline"
               >
-                {l.href.includes("github.com") ? <FaGithub size={14} /> : <Globe size={14} />} {l.label}{" "}
+                {l.href.includes("github.com") ? (
+                  <FaGithub size={14} />
+                ) : /video/i.test(l.label) ? (
+                  <PlayCircle size={14} />
+                ) : (
+                  <Globe size={14} />
+                )}{" "}
+                {l.label}{" "}
                 <ArrowUpRight size={14} />
               </a>
             ))}
