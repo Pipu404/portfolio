@@ -26,7 +26,7 @@ export const projects: Project[] = [
     ],
     role: "Full-stack developer",
     status: "Featured",
-    image: "/projects/knights-realm-cover-v4.webp",
+    image: "/projects/knights-realm-cover-v5.webp",
     tech: [
       "Next.js",
       "React",
@@ -42,6 +42,22 @@ export const projects: Project[] = [
     ],
     links: [{ label: "GitHub", href: "https://github.com/Pipu404/Knight-s_Realm" }],
     featured: true,
+  },
+  {
+    slug: "swiss-pwa",
+    title: "Swiss Tournament PWA",
+    summary:
+      "A progressive web app that replaces paper pairing sheets at Swiss-system chess tournaments, working alongside the Swiss-Manager pairing engine.",
+    highlights: [
+      "Section arbiters enter results on their phones, with version checks and safe retries so no result is lost or overwritten",
+      "Imports Swiss-Manager pairings (.xls) and blank PGN files and cross-checks every game against its board",
+      "Submit, verify and return workflow with reasoned corrections and full round history",
+    ],
+    role: "Solo project · Full-stack developer",
+    status: "Ongoing",
+    image: "/projects/swiss-pwa.webp",
+    tech: ["Go", "PostgreSQL", "sqlc", "React", "TypeScript", "Vite", "Tailwind CSS", "TanStack Query", "PWA", "Docker"],
+    links: [],
   },
   {
     slug: "corehead",
