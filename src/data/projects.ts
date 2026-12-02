@@ -26,7 +26,7 @@ export const projects: Project[] = [
     ],
     role: "Full-stack developer",
     status: "Featured",
-    image: "/projects/knights-realm.webp",
+    image: "/projects/knights-realm-overview.webp",
     tech: [
       "Next.js",
       "React",
