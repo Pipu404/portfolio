@@ -64,6 +64,25 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "swiftdrop",
+    title: "SwiftDrop — Parcel Delivery System",
+    summary:
+      "A parcel delivery and courier management system with customer, courier, dispatcher, merchant and admin portals, built by a 10-member team.",
+    highlights: [
+      "Built the tracking module end to end: status history table and tracking/history API in Spring Boot",
+      "Live parcel tracking over Server-Sent Events, with rate limiting on public tracking and live streams",
+      "Receipt PDF downloads, plus customer tracking, delivery history and receipt pages in React + TypeScript",
+    ],
+    role: "Team member · Tracking module (full-stack)",
+    status: "Team project",
+    image: "/projects/swiftdrop.webp",
+    tech: ["React", "TypeScript", "Vite", "Spring Boot", "Java 21", "PostgreSQL", "Flyway", "SSE", "Leaflet"],
+    links: [
+      { label: "Frontend", href: "https://github.com/Swiftdrop23/Frontend" },
+      { label: "Backend", href: "https://github.com/Swiftdrop23/Backend" },
+    ],
+  },
+  {
     slug: "mushroom-biz",
     title: "Mushroom Biz App",
     summary:
