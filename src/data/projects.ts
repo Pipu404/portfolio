@@ -75,7 +75,7 @@ export const projects: Project[] = [
     ],
     role: "Solo project · Full-stack developer",
     status: "Solo build",
-    image: "/projects/mushroom-biz.webp",
+    image: "/projects/mushroom-biz-landing.webp",
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     links: [
       { label: "Live demo", href: "https://mushroom-biz-app.vercel.app" },
