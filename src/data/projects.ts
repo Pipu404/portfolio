@@ -26,6 +26,7 @@ export const projects: Project[] = [
     ],
     role: "Full-stack developer",
     status: "Featured",
+    image: "/projects/knights-realm.webp",
     tech: [
       "Next.js",
       "React",
@@ -55,6 +56,7 @@ export const projects: Project[] = [
     ],
     role: "Team leader & full-stack developer",
     status: "Team lead",
+    image: "/projects/corehead.webp",
     tech: ["Next.js", "React", "Tailwind CSS", "Node.js", "Express.js", "Prisma", "PostgreSQL"],
     links: [
       { label: "Frontend", href: "https://github.com/Pipu404/corehead-frontend" },
@@ -73,6 +75,7 @@ export const projects: Project[] = [
     ],
     role: "Solo project · Full-stack developer",
     status: "Solo build",
+    image: "/projects/mushroom-biz.webp",
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     links: [{ label: "GitHub", href: "https://github.com/Pipu404/mushroom-biz-app" }],
   },
@@ -88,6 +91,7 @@ export const projects: Project[] = [
     ],
     role: "Hardware & embedded developer",
     status: "Hardware",
+    image: "/projects/robotic-pet-dog.webp",
     tech: ["Arduino", "C/C++", "Sensors", "Servo Motors"],
     links: [],
   },

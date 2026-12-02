@@ -1,39 +1,15 @@
-import Image from "next/image";
-import { ArrowUpRight, Bot, Crown, LayoutTemplate, Sprout } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 import { Accent, Pill, Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
+import { ProjectCover } from "./ProjectCover";
 import { projects, type Project } from "@/data/projects";
-
-const covers: Record<string, { icon: React.ReactNode; tint: string }> = {
-  "knights-realm": { icon: <Crown size={44} />, tint: "from-blue-900/20 via-indigo-400/10" },
-  corehead: { icon: <LayoutTemplate size={44} />, tint: "from-indigo-700/20 via-sky-400/10" },
-  "mushroom-biz": { icon: <Sprout size={44} />, tint: "from-emerald-700/15 via-sky-400/10" },
-  "robotic-pet-dog": { icon: <Bot size={44} />, tint: "from-sky-700/20 via-indigo-400/10" },
-};
-
-function Cover({ project }: { project: Project }) {
-  const cover = covers[project.slug];
-  return (
-    <div className={`relative flex aspect-[16/9] items-center justify-center overflow-hidden bg-gradient-to-br ${cover?.tint ?? "from-blue-900/20"} to-transparent`}>
-      {project.image ? (
-        <Image src={project.image} alt={`${project.title} screenshot`} fill className="object-cover" sizes="(min-width: 1024px) 360px, 100vw" />
-      ) : (
-        <span className="text-accent transition-transform duration-500 group-hover:scale-110">{cover?.icon}</span>
-      )}
-      <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-foreground/85 px-2.5 py-1 text-[11px] font-semibold text-background">
-        <span className="size-1.5 rounded-full bg-accent" aria-hidden />
-        {project.status}
-      </span>
-    </div>
-  );
-}
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
     <Reveal delay={(index % 3) * 0.08} className="h-full">
       <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-sm shadow-black/[0.03] transition hover:-translate-y-1 hover:shadow-xl hover:shadow-accent/15">
-        <Cover project={project} />
+        <ProjectCover project={project} />
         <div className="flex flex-1 flex-col p-6">
           <p className="font-mono text-[10px] tracking-widest text-accent uppercase">{project.role}</p>
           <h3 className="mt-2 font-display text-xl leading-snug font-bold">{project.title}</h3>
