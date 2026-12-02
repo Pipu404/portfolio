@@ -16,8 +16,8 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: 80,
-          background: "#f3eee3",
-          color: "#141311",
+          background: "#ffffff",
+          color: "#111827",
         }}
       >
         <div style={{ fontSize: 96, color: "#2d4a8a", fontFamily: "monospace" }}>{"</>"}</div>
@@ -25,7 +25,7 @@ export default function OpengraphImage() {
         <div style={{ fontSize: 40, color: "#2d4a8a", marginTop: 12 }}>
           {`${profile.title} · ${profile.subtitle}`}
         </div>
-        <div style={{ fontSize: 28, color: "#555550", marginTop: 24 }}>
+        <div style={{ fontSize: 28, color: "#4b5563", marginTop: 24 }}>
           IT Undergraduate · University of Moratuwa
         </div>
       </div>

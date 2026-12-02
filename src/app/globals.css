@@ -2,16 +2,16 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Warm cream paper, soft cards and a deep navy accent. Dark mode flips to navy surfaces with a light-blue accent. */
+/* Clean white page, cool-grey cards and a deep navy accent. Dark mode flips to navy surfaces with a light-blue accent. */
 :root {
-  --background: #f3eee3;
-  --surface: #faf7f0;
-  --surface-2: #ece5d6;
-  --foreground: #141311;
-  --muted: #555550;
-  --subtle: #8a857a;
-  --border: rgba(20, 19, 17, 0.08);
-  --border-strong: rgba(20, 19, 17, 0.16);
+  --background: #ffffff;
+  --surface: #f7f9fc;
+  --surface-2: #eef2f8;
+  --foreground: #111827;
+  --muted: #4b5563;
+  --subtle: #8b93a5;
+  --border: rgba(20, 27, 45, 0.08);
+  --border-strong: rgba(20, 27, 45, 0.16);
   --accent: #2d4a8a;
   --accent-soft: rgba(45, 74, 138, 0.1);
   --accent-from: #141b2d;
