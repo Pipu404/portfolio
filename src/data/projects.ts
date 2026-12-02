@@ -59,8 +59,8 @@ export const projects: Project[] = [
     image: "/projects/corehead.webp",
     tech: ["Next.js", "React", "Tailwind CSS", "Node.js", "Express.js", "Prisma", "PostgreSQL"],
     links: [
-      { label: "Frontend", href: "https://github.com/Pipu404/corehead-frontend" },
-      { label: "Backend", href: "https://github.com/Pipu404/corehead-backend" },
+      { label: "Frontend", href: "https://github.com/DehamiDiv/corehead-frontend" },
+      { label: "Backend", href: "https://github.com/DehamiDiv/CoreHead-Backend" },
     ],
   },
   {
