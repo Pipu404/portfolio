@@ -77,7 +77,10 @@ export const projects: Project[] = [
     status: "Solo build",
     image: "/projects/mushroom-biz.webp",
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-    links: [{ label: "GitHub", href: "https://github.com/Pipu404/mushroom-biz-app" }],
+    links: [
+      { label: "Live demo", href: "https://mushroom-biz-app.vercel.app" },
+      { label: "GitHub", href: "https://github.com/Pipu404/mushroom-biz-app" },
+    ],
   },
   {
     slug: "robotic-pet-dog",

@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Globe } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 import { Accent, Pill, Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
@@ -39,7 +39,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 font-display text-sm font-bold text-accent hover:underline"
               >
-                <FaGithub size={14} /> {l.label} <ArrowUpRight size={14} />
+                {l.href.includes("github.com") ? <FaGithub size={14} /> : <Globe size={14} />} {l.label}{" "}
+                <ArrowUpRight size={14} />
               </a>
             ))}
           </div>
