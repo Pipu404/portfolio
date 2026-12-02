@@ -19,8 +19,8 @@ export function ProjectCover({ project }: { project: Project }) {
           <Code2 size={44} />
         </div>
       )}
-      <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#141b2d]/85 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur">
-        <span className="size-1.5 rounded-full bg-[#9db4e8]" aria-hidden />
+      <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full border border-white/15 bg-[#141b2d]/80 px-2 py-0.5 font-mono text-[9px] leading-4 font-medium tracking-wider text-white/90 uppercase shadow-sm backdrop-blur">
+        <span className="size-1 rounded-full bg-[#9db4e8]" aria-hidden />
         {project.status}
       </span>
     </div>
