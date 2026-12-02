@@ -83,6 +83,25 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "portfolio",
+    title: "Personal Portfolio",
+    summary:
+      "This site — a responsive, accessible portfolio built from scratch to showcase my projects, skills and experience.",
+    highlights: [
+      "Light and dark themes, typing animation and scroll-reveal motion that respects reduced-motion settings",
+      "Contact form backed by a Next.js API route with zod validation and a spam honeypot",
+      "SEO with a generated link-preview image, sitemap and robots.txt; deployed on Vercel",
+    ],
+    role: "Solo project · Designer & developer",
+    status: "Live",
+    image: "/projects/portfolio.webp",
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "Zod", "Vercel"],
+    links: [
+      { label: "Live demo", href: "https://pipunipiyasooriya.vercel.app" },
+      { label: "GitHub", href: "https://github.com/Pipu404/portfolio" },
+    ],
+  },
+  {
     slug: "robotic-pet-dog",
     title: "Robotic Pet Dog",
     summary:
