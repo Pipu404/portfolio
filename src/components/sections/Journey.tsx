@@ -1,8 +1,8 @@
-import { Award, Medal, Trophy, Users } from "lucide-react";
+import { Award, BadgeCheck, Medal, Trophy, Users } from "lucide-react";
 import { Accent, Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { leadership } from "@/data/experience";
-import { achievements, type Achievement } from "@/data/achievements";
+import { achievements, certifications, type Achievement } from "@/data/achievements";
 
 const achievementIcons: Record<Achievement["kind"], React.ReactNode> = {
   award: <Trophy size={18} />,
@@ -69,6 +69,25 @@ export function Journey() {
               <div>
                 <p className="leading-snug font-semibold">{a.title}</p>
                 <p className="mt-1 text-sm text-muted">{a.detail}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
+
+      <Reveal className="mt-16">
+        <h3 id="certifications" className="text-center font-mono text-xs tracking-widest text-accent uppercase">
+          [ Certifications &amp; courses ]
+        </h3>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {certifications.map((c) => (
+            <li key={c.title} className="flex gap-4 rounded-2xl border border-border bg-surface p-5 shadow-sm shadow-black/[0.03]">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">
+                <BadgeCheck size={18} />
+              </span>
+              <div>
+                <p className="leading-snug font-semibold">{c.title}</p>
+                <p className="mt-1 text-sm text-muted">{c.issuer}</p>
               </div>
             </li>
           ))}

@@ -27,3 +27,11 @@ export const achievements: Achievement[] = [
     kind: "sport",
   },
 ];
+
+export type Certification = { title: string; issuer: string };
+
+export const certifications: Certification[] = [
+  { title: "AWS Cloud Practitioner Essentials", issuer: "AWS" },
+  { title: "Docker for Developers", issuer: "LinkedIn Learning" },
+  { title: "Azure Fundamentals & DevOps modules", issuer: "Microsoft Learn" },
+];
