@@ -103,6 +103,7 @@ export const projects: Project[] = [
     image: "/projects/swiftdrop.webp",
     tech: ["React", "TypeScript", "Vite", "Spring Boot", "Java 21", "PostgreSQL", "Flyway", "SSE", "Leaflet", "Docker", "Kubernetes"],
     links: [
+      { label: "Live demo", href: "https://frontend-rbm7.netlify.app" },
       { label: "Frontend", href: "https://github.com/Swiftdrop23/Frontend" },
       { label: "Backend", href: "https://github.com/Swiftdrop23/Backend" },
     ],
