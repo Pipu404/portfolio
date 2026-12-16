@@ -167,7 +167,7 @@ export const projects: Project[] = [
     ],
     role: "Solo project · Designer & developer",
     status: "Live",
-    image: "/projects/portfolio.webp",
+    image: "/projects/portfolio-v2.webp",
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "Zod", "Vercel"],
     links: [
       { label: "Live demo", href: "https://pipunipiyasooriya.vercel.app" },
