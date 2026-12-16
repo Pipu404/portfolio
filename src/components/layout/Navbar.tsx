@@ -84,7 +84,8 @@ export function Navbar() {
           <ThemeToggle />
           <a
             href={profile.cv}
-            download
+            target="_blank"
+            rel="noopener"
             className="bg-accent-gradient hidden h-10 items-center gap-2 rounded-md px-4 font-display text-xs font-bold tracking-wide text-on-accent uppercase shadow-md shadow-accent/20 transition hover:brightness-110 sm:inline-flex"
           >
             Download CV <Download size={15} />

@@ -35,7 +35,7 @@ export function Hero() {
               <ButtonLink href="#projects">
                 Explore projects <ArrowUpRight size={16} />
               </ButtonLink>
-              <ButtonLink href={profile.cv} variant="solid" download>
+              <ButtonLink href={profile.cv} variant="solid" target="_blank" rel="noopener">
                 Download CV <Download size={16} />
               </ButtonLink>
               <ButtonLink href="#contact" variant="outline">
