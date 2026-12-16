@@ -7,8 +7,8 @@ import { profile } from "@/data/profile";
 
 export const navItems = [
   { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Projects" },
+  { href: "#skills", label: "Skills" },
   { href: "#journey", label: "Journey" },
   { href: "#contact", label: "Contact" },
 ];
