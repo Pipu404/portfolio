@@ -21,7 +21,7 @@ export function HeroPortrait() {
 
       <div className="absolute inset-[12%] overflow-hidden rounded-full">
         <Image
-          src="/images/pipuni-headshot.webp"
+          src="/images/pipuni-headshot-v2.webp"
           alt={`Portrait of ${profile.name}`}
           width={512}
           height={512}
