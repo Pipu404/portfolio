@@ -126,6 +126,33 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "darshez-delights",
+    title: "Darshez Delights — Cake Shop Website",
+    summary:
+      "A live ordering website for a home cake business in Malabe, where customers browse cakes, design their own in 3D and send an order request.",
+    highlights: [
+      "Custom cake builder with a live 3D cake (Three.js) that customers can turn and slice open",
+      "Orders, delivery zones, time slots and a booking calendar that blocks fully booked days",
+      "Customer accounts, card and bank-transfer payments, discount codes, reviews and loyalty points",
+      "A baker's dashboard for confirming orders and tracking them from baking to delivery",
+    ],
+    role: "Solo project · Full-stack developer",
+    status: "Live",
+    image: "/projects/darshez-delights.webp",
+    tech: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Three.js",
+      "Supabase",
+      "Sanity",
+      "Zod",
+      "Vitest",
+      "Vercel",
+    ],
+    links: [{ label: "Live demo", href: "https://darshez-delights.vercel.app" }],
+  },
+  {
     slug: "portfolio",
     title: "Personal Portfolio",
     summary:
