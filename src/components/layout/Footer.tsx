@@ -17,7 +17,7 @@ export function Footer() {
             {profile.name.split(" ")[0]}
             <span className="text-accent"> •</span>
           </span>{" "}
-          © 2026 {profile.name}. Designed &amp; built with Next.js.
+          © 2026 {profile.name}.
         </p>
         <div className="flex items-center gap-1">
           {links.map((l) => (
