@@ -77,7 +77,7 @@ export function Projects() {
   return (
     <Section
       id="projects"
-      index="03"
+      index="02"
       label="Selected work"
       center
       title={

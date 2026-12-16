@@ -17,7 +17,7 @@ export function Skills() {
   return (
     <Section
       id="skills"
-      index="02"
+      index="03"
       label="Tech stack & tooling"
       center
       title={
